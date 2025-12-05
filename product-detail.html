@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Product Detail - Amazon Project</title>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles/shared/general.css">
+    <link rel="stylesheet" href="styles/shared/amazon-header.css">
+    <link rel="stylesheet" href="styles/pages/product-detail.css">
+  </head>
+  <body>
+    <div class="amazon-header">
+      <div class="amazon-header-left-section">
+        <a href="amazon.html" class="header-link">
+          <img class="amazon-logo" 
+            src="images/amazon-logo-white.png">
+          <img class="amazon-mobile-logo" 
+            src="images/amazon-mobile-logo-white.png">
+        </a>
+      </div>
+
+      <div class="amazon-header-middle-section">
+        <input class="search-bar" id="searchInput" type="text" placeholder="Search">
+
+        <button class="search-button" id="searchButton">
+          <img class="search-icon" src="images/icons/search-icon.png">
+        </button>
+      </div>
+
+      <div class="amazon-header-right-section">
+        <a class="orders-link header-link" href="orders.html">
+          <span class="returns-text">Returns</span>
+          <span class="orders-text">& Orders</span>
+        </a>
+
+        <a class="cart-link header-link" href="checkout.html">
+          <img class="cart-icon" src="images/icons/cart-icon.png">
+          <div class="cart-quantity" id="cartQuantity">0</div>
+          <div class="cart-text">Cart</div>
+        </a>
+      </div>
+    </div>
+    
+    <div class="main">
+      <div class="product-detail-container">
+        <!-- Product Image Gallery -->
+        <div class="product-image-gallery">
+          <div class="thumbnail-images">
+            <!-- Thumbnails will be generated dynamically -->
+          </div>
+          <div class="main-image-container">
+            <img class="main-product-image" id="mainProductImage" src="" alt="Product Image">
+          </div>
+        </div>
+        
+        <!-- Product Information -->
+        <div class="product-info">
+          <div class="product-title" id="productTitle"></div>
+          
+          <div class="product-rating-container">
+            <img class="product-rating-stars" id="productRatingStars" src="" alt="Rating">
+            <div class="product-rating-count link-primary" id="productRatingCount"></div>
+          </div>
+          
+          <div class="product-price" id="productPrice"></div>
+          
+          <div class="product-description" id="productDescription"></div>
+          
+          <div class="product-specs">
+            <h3>Product Specifications</h3>
+            <ul id="productSpecsList"></ul>
+          </div>
+          
+          <div class="add-to-cart-section">
+            <div class="product-quantity-container">
+              <label for="quantitySelect">Quantity:</label>
+              <select id="quantitySelect">
+                <option selected value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+              </select>
+            </div>
+            
+            <button class="add-to-cart-button button-primary" id="addToCartButton">
+              Add to Cart
+            </button>
+            
+            <div class="added-to-cart" id="addedToCart">
+              <img src="images/icons/checkmark.png">
+              Added
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- User Reviews -->
+      <div class="user-reviews-section">
+        <h2>Customer Reviews</h2>
+        <div class="reviews-container" id="reviewsContainer">
+          <!-- Reviews will be generated dynamically -->
+        </div>
+      </div>
+    </div>
+    
+    <!-- JavaScript Files -->
+    <script src="data/products.js"></script>
+    <script src="data/reviews.js"></script>
+    <script src="scripts/product-detail.js"></script>
+  </body>
+</html>
