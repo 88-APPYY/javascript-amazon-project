@@ -30,7 +30,7 @@
 
         <div class="checkout-header-middle-section">
           Checkout (<a class="return-to-home-link"
-            href="amazon.html">3 items</a>)
+            href="amazon.html"><span id="cart-item-count">0</span> items</a>)
         </div>
 
         <div class="checkout-header-right-section">
@@ -43,154 +43,69 @@
       <div class="page-title">Review your order</div>
 
       <div class="checkout-grid">
-        <div class="order-summary">
-          <div class="cart-item-container">
-            <div class="delivery-date">
-              Delivery date: Tuesday, June 21
+        <div class="order-summary" id="order-summary">
+          <div id="cart-items-container">
+            <!-- 购物车项目将在这里动态加载 -->
+          </div>
+          <div id="empty-cart-message" style="display: none; text-align: center; padding: 40px;">
+            Your cart is empty. <a href="amazon.html" class="link-primary">Continue shopping</a>
+          </div>
+        </div>
+
+        <div class="shipping-address">
+          <div class="section-title">Shipping Address</div>
+          <div class="address-form">
+            <div class="form-row">
+              <label for="full-name">Full Name</label>
+              <input type="text" id="full-name" required>
             </div>
-
-            <div class="cart-item-details-grid">
-              <img class="product-image"
-                src="images/products/athletic-cotton-socks-6-pairs.jpg">
-
-              <div class="cart-item-details">
-                <div class="product-name">
-                  Black and Gray Athletic Cotton Socks - 6 Pairs
-                </div>
-                <div class="product-price">
-                  $10.90
-                </div>
-                <div class="product-quantity">
-                  <span>
-                    Quantity: <span class="quantity-label">2</span>
-                  </span>
-                  <span class="update-quantity-link link-primary">
-                    Update
-                  </span>
-                  <span class="delete-quantity-link link-primary">
-                    Delete
-                  </span>
-                </div>
-              </div>
-
-              <div class="delivery-options">
-                <div class="delivery-options-title">
-                  Choose a delivery option:
-                </div>
-                <div class="delivery-option">
-                  <input type="radio" checked
-                    class="delivery-option-input"
-                    name="delivery-option-1">
-                  <div>
-                    <div class="delivery-option-date">
-                      Tuesday, June 21
-                    </div>
-                    <div class="delivery-option-price">
-                      FREE Shipping
-                    </div>
-                  </div>
-                </div>
-                <div class="delivery-option">
-                  <input type="radio"
-                    class="delivery-option-input"
-                    name="delivery-option-1">
-                  <div>
-                    <div class="delivery-option-date">
-                      Wednesday, June 15
-                    </div>
-                    <div class="delivery-option-price">
-                      $4.99 - Shipping
-                    </div>
-                  </div>
-                </div>
-                <div class="delivery-option">
-                  <input type="radio"
-                    class="delivery-option-input"
-                    name="delivery-option-1">
-                  <div>
-                    <div class="delivery-option-date">
-                      Monday, June 13
-                    </div>
-                    <div class="delivery-option-price">
-                      $9.99 - Shipping
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <div class="form-row">
+              <label for="address">Address</label>
+              <input type="text" id="address" required>
+            </div>
+            <div class="form-row">
+              <label for="apartment">Apartment, suite, etc. (optional)</label>
+              <input type="text" id="apartment">
+            </div>
+            <div class="form-row">
+              <label for="city">City</label>
+              <input type="text" id="city" required>
+            </div>
+            <div class="form-row">
+              <label for="state">State</label>
+              <input type="text" id="state" required>
+            </div>
+            <div class="form-row">
+              <label for="zip">ZIP Code</label>
+              <input type="text" id="zip" required>
+            </div>
+            <div class="form-row">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" required>
             </div>
           </div>
+        </div>
 
-          <div class="cart-item-container">
-            <div class="delivery-date">
-              Delivery date: Wednesday, June 15
+        <div class="payment-method">
+          <div class="section-title">Payment Method</div>
+          <div class="payment-form">
+            <div class="form-row">
+              <label for="card-number">Card Number</label>
+              <input type="text" id="card-number" placeholder="1234 5678 9012 3456" required>
             </div>
-
-            <div class="cart-item-details-grid">
-              <img class="product-image"
-                src="images/products/intermediate-composite-basketball.jpg">
-
-              <div class="cart-item-details">
-                <div class="product-name">
-                  Intermediate Size Basketball
-                </div>
-                <div class="product-price">
-                  $20.95
-                </div>
-                <div class="product-quantity">
-                  <span>
-                    Quantity: <span class="quantity-label">1</span>
-                  </span>
-                  <span class="update-quantity-link link-primary">
-                    Update
-                  </span>
-                  <span class="delete-quantity-link link-primary">
-                    Delete
-                  </span>
-                </div>
+            <div class="form-row-row">
+              <div class="form-row">
+                <label for="expiry">Expiry Date</label>
+                <input type="text" id="expiry" placeholder="MM/YY" required>
               </div>
-
-              <div class="delivery-options">
-                <div class="delivery-options-title">
-                  Choose a delivery option:
-                </div>
-
-                <div class="delivery-option">
-                  <input type="radio" class="delivery-option-input"
-                    name="delivery-option-2">
-                  <div>
-                    <div class="delivery-option-date">
-                      Tuesday, June 21
-                    </div>
-                    <div class="delivery-option-price">
-                      FREE Shipping
-                    </div>
-                  </div>
-                </div>
-                <div class="delivery-option">
-                  <input type="radio" checked class="delivery-option-input"
-                    name="delivery-option-2">
-                  <div>
-                    <div class="delivery-option-date">
-                      Wednesday, June 15
-                    </div>
-                    <div class="delivery-option-price">
-                      $4.99 - Shipping
-                    </div>
-                  </div>
-                </div>
-                <div class="delivery-option">
-                  <input type="radio" class="delivery-option-input"
-                    name="delivery-option-2">
-                  <div>
-                    <div class="delivery-option-date">
-                      Monday, June 13
-                    </div>
-                    <div class="delivery-option-price">
-                      $9.99 - Shipping
-                    </div>
-                  </div>
-                </div>
+              <div class="form-row">
+                <label for="cvv">CVV</label>
+                <input type="text" id="cvv" placeholder="123" required>
               </div>
+            </div>
+            <div class="form-row">
+              <label for="card-name">Name on Card</label>
+              <input type="text" id="card-name" required>
             </div>
           </div>
         </div>
@@ -201,35 +116,38 @@
           </div>
 
           <div class="payment-summary-row">
-            <div>Items (3):</div>
-            <div class="payment-summary-money">$42.75</div>
+            <div>Items (<span id="summary-item-count">0</span>):</div>
+            <div class="payment-summary-money" id="summary-items-total">$0.00</div>
           </div>
 
           <div class="payment-summary-row">
             <div>Shipping &amp; handling:</div>
-            <div class="payment-summary-money">$4.99</div>
+            <div class="payment-summary-money" id="summary-shipping">$0.00</div>
           </div>
 
           <div class="payment-summary-row subtotal-row">
             <div>Total before tax:</div>
-            <div class="payment-summary-money">$47.74</div>
+            <div class="payment-summary-money" id="summary-subtotal">$0.00</div>
           </div>
 
           <div class="payment-summary-row">
             <div>Estimated tax (10%):</div>
-            <div class="payment-summary-money">$4.77</div>
+            <div class="payment-summary-money" id="summary-tax">$0.00</div>
           </div>
 
           <div class="payment-summary-row total-row">
             <div>Order total:</div>
-            <div class="payment-summary-money">$52.51</div>
+            <div class="payment-summary-money" id="summary-total">$0.00</div>
           </div>
 
-          <button class="place-order-button button-primary">
+          <button class="place-order-button button-primary" id="place-order-button" disabled>
             Place your order
           </button>
         </div>
       </div>
     </div>
+    <script src="data/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/checkout.js"></script>
   </body>
 </html>

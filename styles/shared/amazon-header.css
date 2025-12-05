@@ -130,9 +130,98 @@
 }
 
 .cart-text {
-  margin-top: 12px;
+  margin-top: 4px;
   font-size: 15px;
   font-weight: 700;
+}
+
+.user-section {
+  padding: 8px 9px;
+  cursor: pointer;
+}
+
+.user-greeting {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.user-actions {
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-actions a {
+  color: white;
+  text-decoration: none;
+}
+
+.user-actions a:hover {
+  text-decoration: underline;
+}
+
+.separator {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.user-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+}
+
+.user-email {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.user-menu {
+  margin-top: 4px;
+  font-size: 13px;
+  color: white;
+}
+
+.user-menu a {
+  color: white;
+  text-decoration: none;
+  display: block;
+  padding: 4px 0;
+}
+
+.user-menu a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 800px) {
+  .user-section {
+    padding: 6px 8px;
+  }
+  
+  .user-greeting {
+    font-size: 11px;
+  }
+  
+  .user-actions {
+    font-size: 12px;
+    gap: 6px;
+  }
+  
+  .user-name {
+    font-size: 12px;
+  }
+  
+  .user-email {
+    font-size: 10px;
+  }
 }
 
 .cart-quantity {

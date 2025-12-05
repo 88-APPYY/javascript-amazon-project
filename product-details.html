@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Product Details</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/shared/general.css">
+    <link rel="stylesheet" href="styles/shared/amazon-header.css">
+    <link rel="stylesheet" href="styles/pages/product-details.css">
+  </head>
+  <body>
+    <div class="amazon-header">
+      <div class="amazon-header-left-section">
+        <a href="amazon.html" class="header-link">
+          <img class="amazon-logo" src="images/amazon-logo-white.png">
+          <img class="amazon-mobile-logo" src="images/amazon-mobile-logo-white.png">
+        </a>
+      </div>
+      <div class="amazon-header-middle-section">
+        <input class="search-bar" type="text" placeholder="Search">
+        <button class="search-button">
+          <img class="search-icon" src="images/icons/search-icon.png">
+        </button>
+      </div>
+      <div class="amazon-header-right-section">
+        <a class="header-link" href="login.html">
+          <span class="returns-text">Hello, Sign in</span>
+          <span class="orders-text">Account & Lists</span>
+        </a>
+        <a class="orders-link header-link" href="orders.html">
+          <span class="returns-text">Returns</span>
+          <span class="orders-text">& Orders</span>
+        </a>
+        <a class="cart-link header-link" href="checkout.html">
+          <img class="cart-icon" src="images/icons/cart-icon.png">
+          <div class="cart-quantity" id="cart-quantity">0</div>
+          <div class="cart-text">Cart</div>
+        </a>
+      </div>
+    </div>
+    <div class="main" id="product-details">
+      <div class="product-details-grid">
+        <div class="product-image-section">
+          <div class="main-image-container">
+            <img class="main-product-image" id="main-product-image" src="" alt="Product Image">
+          </div>
+          <div class="thumbnail-images">
+            <img class="thumbnail" src="" alt="Thumbnail">
+            <img class="thumbnail" src="" alt="Thumbnail">
+            <img class="thumbnail" src="" alt="Thumbnail">
+          </div>
+        </div>
+        <div class="product-info-section">
+          <div class="product-name" id="product-name"></div>
+          <div class="product-rating-container">
+            <img class="product-rating-stars" id="product-rating-stars" src="">
+            <div class="product-rating-count link-primary" id="product-rating-count"></div>
+          </div>
+          <div class="product-price" id="product-price"></div>
+          <div class="product-description" id="product-description"></div>
+          <div class="product-specifications">
+            <h3>Product Specifications</h3>
+            <ul id="specifications-list"></ul>
+          </div>
+          <div class="product-quantity-container">
+            <select id="quantity-select">
+              <option selected value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </div>
+          <button class="add-to-cart-button button-primary" id="add-to-cart-button">Add to Cart</button>
+          <div class="added-to-cart" id="added-to-cart">
+            <img src="images/icons/checkmark.png">
+            Added
+          </div>
+        </div>
+      </div>
+      <div class="customer-reviews">
+        <h2>Customer Reviews</h2>
+        <div class="reviews-summary">
+          <div class="average-rating">
+            <span class="rating-value" id="average-rating"></span>
+            <img class="rating-stars" src="">
+          </div>
+          <div class="rating-distribution">
+            <div class="rating-bar">
+              <span>5 stars</span>
+              <div class="bar-container">
+                <div class="bar-fill" style="width: 80%"></div>
+              </div>
+              <span>80%</span>
+            </div>
+            <div class="rating-bar">
+              <span>4 stars</span>
+              <div class="bar-container">
+                <div class="bar-fill" style="width: 15%"></div>
+              </div>
+              <span>15%</span>
+            </div>
+            <div class="rating-bar">
+              <span>3 stars</span>
+              <div class="bar-container">
+                <div class="bar-fill" style="width: 3%"></div>
+              </div>
+              <span>3%</span>
+            </div>
+            <div class="rating-bar">
+              <span>2 stars</span>
+              <div class="bar-container">
+                <div class="bar-fill" style="width: 1%"></div>
+              </div>
+              <span>1%</span>
+            </div>
+            <div class="rating-bar">
+              <span>1 star</span>
+              <div class="bar-container">
+                <div class="bar-fill" style="width: 1%"></div>
+              </div>
+              <span>1%</span>
+            </div>
+          </div>
+        </div>
+        <div class="reviews-list" id="reviews-list"></div>
+      </div>
+    </div>
+    <script src="data/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/product-details.js"></script>
+  </body>
+</html>
