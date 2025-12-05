@@ -1,235 +1,228 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title>Checkout</title>
-
-    <!-- This code is needed for responsive design to work.
-      (Responsive design = make the website look good on
-      smaller screen sizes like a phone or a tablet). -->
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <!-- Load a font called Roboto from Google Fonts. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-
-    <!-- Here are the CSS files for this page. -->
-    <link rel="stylesheet" href="styles/shared/general.css">
-    <link rel="stylesheet" href="styles/pages/checkout/checkout-header.css">
-    <link rel="stylesheet" href="styles/pages/checkout/checkout.css">
-  </head>
-  <body>
-    <div class="checkout-header">
-      <div class="header-content">
-        <div class="checkout-header-left-section">
-          <a href="amazon.html">
-            <img class="amazon-logo" src="images/amazon-logo.png">
-            <img class="amazon-mobile-logo" src="images/amazon-mobile-logo.png">
-          </a>
-        </div>
-
-        <div class="checkout-header-middle-section">
-          Checkout (<a class="return-to-home-link"
-            href="amazon.html">3 items</a>)
-        </div>
-
-        <div class="checkout-header-right-section">
-          <img src="images/icons/checkout-lock-icon.png">
-        </div>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon Checkout</title>
+  <link rel="stylesheet" href="styles/shared/general.css">
+  <link rel="stylesheet" href="styles/shared/amazon-header.css">
+  <link rel="stylesheet" href="styles/pages/checkout.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="amazon-header">
+    <div class="amazon-header-content">
+      <!-- Logo -->
+      <div class="header-left">
+        <a href="amazon.html" class="amazon-logo-link">
+          <img src="images/amazon-logo-white.png" alt="Amazon Logo" class="amazon-logo">
+        </a>
       </div>
-    </div>
 
-    <div class="main">
-      <div class="page-title">Review your order</div>
-
-      <div class="checkout-grid">
-        <div class="order-summary">
-          <div class="cart-item-container">
-            <div class="delivery-date">
-              Delivery date: Tuesday, June 21
-            </div>
-
-            <div class="cart-item-details-grid">
-              <img class="product-image"
-                src="images/products/athletic-cotton-socks-6-pairs.jpg">
-
-              <div class="cart-item-details">
-                <div class="product-name">
-                  Black and Gray Athletic Cotton Socks - 6 Pairs
-                </div>
-                <div class="product-price">
-                  $10.90
-                </div>
-                <div class="product-quantity">
-                  <span>
-                    Quantity: <span class="quantity-label">2</span>
-                  </span>
-                  <span class="update-quantity-link link-primary">
-                    Update
-                  </span>
-                  <span class="delete-quantity-link link-primary">
-                    Delete
-                  </span>
-                </div>
-              </div>
-
-              <div class="delivery-options">
-                <div class="delivery-options-title">
-                  Choose a delivery option:
-                </div>
-                <div class="delivery-option">
-                  <input type="radio" checked
-                    class="delivery-option-input"
-                    name="delivery-option-1">
-                  <div>
-                    <div class="delivery-option-date">
-                      Tuesday, June 21
-                    </div>
-                    <div class="delivery-option-price">
-                      FREE Shipping
-                    </div>
-                  </div>
-                </div>
-                <div class="delivery-option">
-                  <input type="radio"
-                    class="delivery-option-input"
-                    name="delivery-option-1">
-                  <div>
-                    <div class="delivery-option-date">
-                      Wednesday, June 15
-                    </div>
-                    <div class="delivery-option-price">
-                      $4.99 - Shipping
-                    </div>
-                  </div>
-                </div>
-                <div class="delivery-option">
-                  <input type="radio"
-                    class="delivery-option-input"
-                    name="delivery-option-1">
-                  <div>
-                    <div class="delivery-option-date">
-                      Monday, June 13
-                    </div>
-                    <div class="delivery-option-price">
-                      $9.99 - Shipping
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="cart-item-container">
-            <div class="delivery-date">
-              Delivery date: Wednesday, June 15
-            </div>
-
-            <div class="cart-item-details-grid">
-              <img class="product-image"
-                src="images/products/intermediate-composite-basketball.jpg">
-
-              <div class="cart-item-details">
-                <div class="product-name">
-                  Intermediate Size Basketball
-                </div>
-                <div class="product-price">
-                  $20.95
-                </div>
-                <div class="product-quantity">
-                  <span>
-                    Quantity: <span class="quantity-label">1</span>
-                  </span>
-                  <span class="update-quantity-link link-primary">
-                    Update
-                  </span>
-                  <span class="delete-quantity-link link-primary">
-                    Delete
-                  </span>
-                </div>
-              </div>
-
-              <div class="delivery-options">
-                <div class="delivery-options-title">
-                  Choose a delivery option:
-                </div>
-
-                <div class="delivery-option">
-                  <input type="radio" class="delivery-option-input"
-                    name="delivery-option-2">
-                  <div>
-                    <div class="delivery-option-date">
-                      Tuesday, June 21
-                    </div>
-                    <div class="delivery-option-price">
-                      FREE Shipping
-                    </div>
-                  </div>
-                </div>
-                <div class="delivery-option">
-                  <input type="radio" checked class="delivery-option-input"
-                    name="delivery-option-2">
-                  <div>
-                    <div class="delivery-option-date">
-                      Wednesday, June 15
-                    </div>
-                    <div class="delivery-option-price">
-                      $4.99 - Shipping
-                    </div>
-                  </div>
-                </div>
-                <div class="delivery-option">
-                  <input type="radio" class="delivery-option-input"
-                    name="delivery-option-2">
-                  <div>
-                    <div class="delivery-option-date">
-                      Monday, June 13
-                    </div>
-                    <div class="delivery-option-price">
-                      $9.99 - Shipping
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="payment-summary">
-          <div class="payment-summary-title">
-            Order Summary
-          </div>
-
-          <div class="payment-summary-row">
-            <div>Items (3):</div>
-            <div class="payment-summary-money">$42.75</div>
-          </div>
-
-          <div class="payment-summary-row">
-            <div>Shipping &amp; handling:</div>
-            <div class="payment-summary-money">$4.99</div>
-          </div>
-
-          <div class="payment-summary-row subtotal-row">
-            <div>Total before tax:</div>
-            <div class="payment-summary-money">$47.74</div>
-          </div>
-
-          <div class="payment-summary-row">
-            <div>Estimated tax (10%):</div>
-            <div class="payment-summary-money">$4.77</div>
-          </div>
-
-          <div class="payment-summary-row total-row">
-            <div>Order total:</div>
-            <div class="payment-summary-money">$52.51</div>
-          </div>
-
-          <button class="place-order-button button-primary">
-            Place your order
+      <!-- Search -->
+      <div class="header-center">
+        <div class="search-bar">
+          <select class="search-select">
+            <option value="all">All</option>
+            <option value="electronics">Electronics</option>
+            <option value="fashion">Fashion</option>
+            <option value="home">Home & Kitchen</option>
+            <option value="books">Books</option>
+          </select>
+          <input type="text" class="search-input" placeholder="Search Amazon" id="searchInput">
+          <button class="search-button" id="searchButton">
+            <img src="images/icons/search-icon.png" alt="Search">
           </button>
         </div>
       </div>
+
+      <!-- Right -->
+      <div class="header-right">
+        <a href="#" class="header-link">
+          <span class="header-link-line-one">Hello, sign in</span>
+          <span class="header-link-line-two">Account & Lists</span>
+        </a>
+
+        <a href="#" class="header-link">
+          <span class="header-link-line-one">Returns</span>
+          <span class="header-link-line-two">& Orders</span>
+        </a>
+
+        <a href="cart.html" class="header-link header-cart">
+          <div class="cart-icon-container">
+            <img src="images/icons/cart-icon.png" alt="Cart" class="cart-icon">
+            <span class="cart-item-count" id="cartQuantity">0</span>
+          </div>
+          <span class="header-link-line-two cart-text">Cart</span>
+        </a>
+      </div>
     </div>
-  </body>
+  </header>
+
+  <!-- Main -->
+  <main class="checkout-main">
+    <div class="checkout-container">
+      <h1 class="checkout-title">Checkout</h1>
+      
+      <div class="checkout-content">
+        <!-- Order Summary -->
+        <div class="order-summary" id="orderSummary">
+          <h2 class="section-title">Order Summary</h2>
+          <div class="order-items" id="orderItems">
+            <!-- Order items will be dynamically loaded -->
+          </div>
+          <div class="order-total" id="orderTotal">
+            <div class="total-row">
+              <span class="total-label">Subtotal:</span>
+              <span class="total-amount" id="subtotalAmount">$0.00</span>
+            </div>
+            <div class="total-row">
+              <span class="total-label">Shipping:</span>
+              <span class="total-amount" id="shippingAmount">$0.00</span>
+            </div>
+            <div class="total-row">
+              <span class="total-label">Tax:</span>
+              <span class="total-amount" id="taxAmount">$0.00</span>
+            </div>
+            <div class="total-row grand-total">
+              <span class="total-label">Grand Total:</span>
+              <span class="total-amount" id="grandTotalAmount">$0.00</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Checkout Form -->
+        <div class="checkout-form">
+          <!-- Shipping Address -->
+          <div class="form-section">
+            <h2 class="section-title">Shipping Address</h2>
+            <div class="address-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="firstName">First Name</label>
+                  <input type="text" id="firstName" class="form-input" required>
+                </div>
+                <div class="form-group">
+                  <label for="lastName">Last Name</label>
+                  <input type="text" id="lastName" class="form-input" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group full-width">
+                  <label for="address">Address</label>
+                  <input type="text" id="address" class="form-input" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group full-width">
+                  <label for="address2">Address 2 (Optional)</label>
+                  <input type="text" id="address2" class="form-input">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="city">City</label>
+                  <input type="text" id="city" class="form-input" required>
+                </div>
+                <div class="form-group">
+                  <label for="state">State</label>
+                  <select id="state" class="form-input" required>
+                    <option value="">Select State</option>
+                    <option value="CA">California</option>
+                    <option value="NY">New York</option>
+                    <option value="TX">Texas</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="zipCode">Zip Code</label>
+                  <input type="text" id="zipCode" class="form-input" required>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Shipping Method -->
+          <div class="form-section">
+            <h2 class="section-title">Shipping Method</h2>
+            <div class="shipping-methods">
+              <label class="shipping-method">
+                <input type="radio" name="shippingMethod" value="standard" checked>
+                <div class="shipping-method-info">
+                  <div class="shipping-method-name">Standard Shipping</div>
+                  <div class="shipping-method-delivery">3-5 business days</div>
+                  <div class="shipping-method-price">Free</div>
+                </div>
+              </label>
+              <label class="shipping-method">
+                <input type="radio" name="shippingMethod" value="express">
+                <div class="shipping-method-info">
+                  <div class="shipping-method-name">Express Shipping</div>
+                  <div class="shipping-method-delivery">1-2 business days</div>
+                  <div class="shipping-method-price">$9.99</div>
+                </div>
+              </label>
+            </div>
+          </div>
+          
+          <!-- Payment Information -->
+          <div class="form-section">
+            <h2 class="section-title">Payment Information</h2>
+            <div class="payment-form">
+              <div class="form-row">
+                <div class="form-group full-width">
+                  <label for="paymentMethod">Payment Method</label>
+                  <select id="paymentMethod" class="form-input" required>
+                    <option value="">Select Payment Method</option>
+                    <option value="credit_card">Credit Card</option>
+                    <option value="debit_card">Debit Card</option>
+                    <option value="amazon_pay">Amazon Pay</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group full-width">
+                  <label for="cardNumber">Card Number</label>
+                  <input type="text" id="cardNumber" class="form-input" placeholder="1234 5678 9012 3456" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="expirationDate">Expiration Date</label>
+                  <input type="text" id="expirationDate" class="form-input" placeholder="MM/YY" required>
+                </div>
+                <div class="form-group">
+                  <label for="cvv">CVV</label>
+                  <input type="text" id="cvv" class="form-input" placeholder="123" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group full-width">
+                  <label for="cardName">Name on Card</label>
+                  <input type="text" id="cardName" class="form-input" required>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Submit Order -->
+          <div class="form-section submit-section">
+            <button class="submit-order-button" id="submitOrderButton">Place Your Order</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="amazon-footer">
+    <div class="footer-top">
+      <a href="#" class="footer-link">Back to top</a>
+    </div>
+    <div class="footer-content">
+      <!-- Footer content -->
+    </div>
+  </footer>
+
+  <script src="scripts/checkout.js"></script>
+</body>
 </html>

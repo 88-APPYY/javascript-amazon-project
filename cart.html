@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon Cart</title>
+  <link rel="stylesheet" href="styles/shared/general.css">
+  <link rel="stylesheet" href="styles/shared/amazon-header.css">
+  <link rel="stylesheet" href="styles/pages/cart.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="amazon-header">
+    <div class="amazon-header-content">
+      <!-- Logo -->
+      <div class="header-left">
+        <a href="amazon.html" class="amazon-logo-link">
+          <img src="images/amazon-logo-white.png" alt="Amazon Logo" class="amazon-logo">
+        </a>
+      </div>
+
+      <!-- Search -->
+      <div class="header-center">
+        <div class="search-bar">
+          <select class="search-select">
+            <option value="all">All</option>
+            <option value="electronics">Electronics</option>
+            <option value="fashion">Fashion</option>
+            <option value="home">Home & Kitchen</option>
+            <option value="books">Books</option>
+          </select>
+          <input type="text" class="search-input" placeholder="Search Amazon" id="searchInput">
+          <button class="search-button" id="searchButton">
+            <img src="images/icons/search-icon.png" alt="Search">
+          </button>
+        </div>
+      </div>
+
+      <!-- Right -->
+      <div class="header-right">
+        <a href="#" class="header-link">
+          <span class="header-link-line-one">Hello, sign in</span>
+          <span class="header-link-line-two">Account & Lists</span>
+        </a>
+
+        <a href="#" class="header-link">
+          <span class="header-link-line-one">Returns</span>
+          <span class="header-link-line-two">& Orders</span>
+        </a>
+
+        <a href="cart.html" class="header-link header-cart">
+          <div class="cart-icon-container">
+            <img src="images/icons/cart-icon.png" alt="Cart" class="cart-icon">
+            <span class="cart-item-count" id="cartQuantity">0</span>
+          </div>
+          <span class="header-link-line-two cart-text">Cart</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="cart-main">
+    <div class="cart-container">
+      <h1 class="cart-title">Shopping Cart</h1>
+      
+      <div class="cart-items" id="cartItems">
+        <!-- Cart items will be dynamically loaded -->
+      </div>
+      
+      <div class="cart-summary" id="cartSummary">
+        <div class="cart-subtotal">
+          <span class="subtotal-text">Subtotal (0 items):</span>
+          <span class="subtotal-amount" id="subtotalAmount">$0.00</span>
+        </div>
+        <button class="checkout-button" id="checkoutButton" disabled>Proceed to Checkout</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="amazon-footer">
+    <div class="footer-top">
+      <a href="#" class="footer-link">Back to top</a>
+    </div>
+    <div class="footer-content">
+      <!-- Footer content -->
+    </div>
+  </footer>
+
+  <script src="scripts/cart.js"></script>
+</body>
+</html>
