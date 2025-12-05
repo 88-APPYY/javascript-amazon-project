@@ -45,14 +45,43 @@
 
         <a class="cart-link header-link" href="checkout.html">
           <img class="cart-icon" src="images/icons/cart-icon.png">
-          <div class="cart-quantity">3</div>
+          <div class="cart-quantity">0</div>
           <div class="cart-text">Cart</div>
         </a>
       </div>
     </div>
     
     <div class="main">
-      <div class="products-grid">
+      <!-- 搜索和筛选区域 -->
+      <div class="filter-section">
+        <div class="filter-container">
+          <div class="search-box">
+            <input type="text" id="searchInput" placeholder="搜索产品..." class="search-input">
+            <button id="searchBtn" class="search-btn">搜索</button>
+          </div>
+          
+          <div class="filter-options">
+            <select id="categoryFilter" class="filter-select">
+              <option value="all">所有品类</option>
+              <option value="apparel">服装</option>
+              <option value="sports">运动</option>
+              <option value="kitchen">厨房</option>
+              <option value="home">家居</option>
+              <option value="footwear">鞋类</option>
+              <option value="accessories">配饰</option>
+            </select>
+            
+            <select id="sortFilter" class="filter-select">
+              <option value="default">默认排序</option>
+              <option value="price-low">价格从低到高</option>
+              <option value="price-high">价格从高到低</option>
+              <option value="rating">评分最高</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      
+      <div class="products-grid" id="productsGrid">
         <div class="product-container">
           <div class="product-image-container">
             <img class="product-image"
@@ -201,5 +230,288 @@
         </div>
       </div>
     </div>
+    
+    <!-- 加载更多按钮 -->
+    <div class="load-more-container">
+      <button id="loadMoreBtn" class="load-more-btn">加载更多</button>
+    </div>
   </body>
+  
+  <script>
+    // 全局变量
+    let currentProducts = [...products]; // 复制产品数据
+    let displayedProducts = []; // 已显示的产品
+    let currentPage = 0; // 当前页码
+    const productsPerPage = 12; // 每页显示的产品数量
+    
+    // DOM元素
+    const productsGrid = document.getElementById('productsGrid');
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn = document.getElementById('searchBtn');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const sortFilter = document.getElementById('sortFilter');
+    const loadMoreBtn = document.getElementById('loadMoreBtn');
+    
+    // 初始化
+    function init() {
+      displayProducts();
+      setupEventListeners();
+      updateCartCount();
+    }
+    
+    // 设置事件监听器
+    function setupEventListeners() {
+      searchBtn.addEventListener('click', handleSearch);
+      searchInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') handleSearch();
+      });
+      categoryFilter.addEventListener('change', handleFilterChange);
+      sortFilter.addEventListener('change', handleSortChange);
+      loadMoreBtn.addEventListener('click', loadMoreProducts);
+      
+      // 滚动加载
+      window.addEventListener('scroll', handleScroll);
+    }
+    
+    // 处理搜索
+    function handleSearch() {
+      const searchTerm = searchInput.value.toLowerCase().trim();
+      if (searchTerm === '') {
+        currentProducts = [...products];
+      } else {
+        currentProducts = products.filter(product => 
+          product.name.toLowerCase().includes(searchTerm) ||
+          product.keywords.some(keyword => keyword.includes(searchTerm))
+        );
+      }
+      
+      resetAndDisplayProducts();
+    }
+    
+    // 处理筛选变化
+    function handleFilterChange() {
+      const selectedCategory = categoryFilter.value;
+      if (selectedCategory === 'all') {
+        currentProducts = [...products];
+      } else {
+        currentProducts = products.filter(product => 
+          product.keywords.includes(selectedCategory)
+        );
+      }
+      
+      // 应用排序
+      applySort();
+      resetAndDisplayProducts();
+    }
+    
+    // 处理排序变化
+    function handleSortChange() {
+      applySort();
+      resetAndDisplayProducts();
+    }
+    
+    // 应用排序
+    function applySort() {
+      const sortValue = sortFilter.value;
+      
+      switch(sortValue) {
+        case 'price-low':
+          currentProducts.sort((a, b) => a.priceCents - b.priceCents);
+          break;
+        case 'price-high':
+          currentProducts.sort((a, b) => b.priceCents - a.priceCents);
+          break;
+        case 'rating':
+          currentProducts.sort((a, b) => b.rating.stars - a.rating.stars);
+          break;
+        default:
+          // 默认排序（保持原始顺序）
+          break;
+      }
+    }
+    
+    // 重置并显示产品
+    function resetAndDisplayProducts() {
+      currentPage = 0;
+      displayedProducts = [];
+      productsGrid.innerHTML = '';
+      displayProducts();
+    }
+    
+    // 显示产品
+    function displayProducts() {
+      const startIndex = currentPage * productsPerPage;
+      const endIndex = startIndex + productsPerPage;
+      const productsToDisplay = currentProducts.slice(startIndex, endIndex);
+      
+      if (productsToDisplay.length === 0) {
+        loadMoreBtn.disabled = true;
+        return;
+      }
+      
+      productsToDisplay.forEach(product => {
+        const productElement = createProductElement(product);
+        productsGrid.appendChild(productElement);
+        displayedProducts.push(product);
+      });
+      
+      currentPage++;
+      
+      // 检查是否还有更多产品
+      if (currentPage * productsPerPage >= currentProducts.length) {
+        loadMoreBtn.disabled = true;
+      } else {
+        loadMoreBtn.disabled = false;
+      }
+    }
+    
+    // 创建产品元素
+    function createProductElement(product) {
+      const container = document.createElement('div');
+      container.className = 'product-container';
+      
+      const productLink = document.createElement('a');
+      productLink.className = 'product-link';
+      productLink.href = `product-details.html?id=${product.id}`;
+      
+      const imageContainer = document.createElement('div');
+      imageContainer.className = 'product-image-container';
+      
+      const image = document.createElement('img');
+      image.className = 'product-image';
+      image.src = product.image;
+      image.alt = product.name;
+      
+      imageContainer.appendChild(image);
+      
+      const name = document.createElement('div');
+      name.className = 'product-name limit-text-to-2-lines';
+      name.textContent = product.name;
+      
+      const ratingContainer = document.createElement('div');
+      ratingContainer.className = 'product-rating-container';
+      
+      const ratingStars = document.createElement('img');
+      ratingStars.className = 'product-rating-stars';
+      ratingStars.src = `images/ratings/rating-${Math.round(product.rating.stars * 2)}.png`;
+      
+      const ratingCount = document.createElement('div');
+      ratingCount.className = 'product-rating-count link-primary';
+      ratingCount.textContent = product.rating.count;
+      
+      ratingContainer.appendChild(ratingStars);
+      ratingContainer.appendChild(ratingCount);
+      
+      const price = document.createElement('div');
+      price.className = 'product-price';
+      price.textContent = `$${(product.priceCents / 100).toFixed(2)}`;
+      
+      productLink.appendChild(imageContainer);
+      productLink.appendChild(name);
+      productLink.appendChild(ratingContainer);
+      productLink.appendChild(price);
+      
+      container.appendChild(productLink);
+      
+      // 数量选择器
+      const quantityContainer = document.createElement('div');
+      quantityContainer.className = 'product-quantity-container';
+      
+      const quantitySelect = document.createElement('select');
+      quantitySelect.className = 'product-quantity-select';
+      for (let i = 1; i <= 10; i++) {
+        const option = document.createElement('option');
+        option.value = i;
+        option.textContent = i;
+        quantitySelect.appendChild(option);
+      }
+      
+      quantityContainer.appendChild(quantitySelect);
+      container.appendChild(quantityContainer);
+      
+      //  spacer
+      const spacer = document.createElement('div');
+      spacer.className = 'product-spacer';
+      container.appendChild(spacer);
+      
+      // 添加到购物车提示
+      const addedToCart = document.createElement('div');
+      addedToCart.className = 'added-to-cart';
+      addedToCart.innerHTML = '<img src="images/icons/checkmark.png"> Added';
+      container.appendChild(addedToCart);
+      
+      // 添加到购物车按钮
+      const addToCartBtn = document.createElement('button');
+      addToCartBtn.className = 'add-to-cart-button button-primary';
+      addToCartBtn.textContent = 'Add to Cart';
+      addToCartBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        addToCart(product, parseInt(quantitySelect.value));
+        showAddedToCartMessage(addedToCart);
+      });
+      
+      container.appendChild(addToCartBtn);
+      
+      return container;
+    }
+    
+    // 加载更多产品
+    function loadMoreProducts() {
+      displayProducts();
+    }
+    
+    // 处理滚动加载
+    function handleScroll() {
+      if (loadMoreBtn.disabled) return;
+      
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight;
+      const clientHeight = document.documentElement.clientHeight;
+      
+      if (scrollTop + clientHeight >= scrollHeight - 200) {
+        loadMoreProducts();
+      }
+    }
+    
+    // 添加到购物车
+    function addToCart(product, quantity) {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      
+      // 检查产品是否已在购物车中
+      const existingProductIndex = cart.findIndex(item => item.id === product.id);
+      
+      if (existingProductIndex > -1) {
+        // 更新数量
+        cart[existingProductIndex].quantity += quantity;
+      } else {
+        // 添加新产品
+        cart.push({ ...product, quantity });
+      }
+      
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartCount();
+    }
+    
+    // 更新购物车数量
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+      const cartQuantityElement = document.querySelector('.cart-quantity');
+      
+      if (cartQuantityElement) {
+        cartQuantityElement.textContent = cartCount;
+      }
+    }
+    
+    // 显示添加到购物车的消息
+    function showAddedToCartMessage(element) {
+      element.style.opacity = '1';
+      setTimeout(() => {
+        element.style.opacity = '0';
+      }, 1500);
+    }
+    
+    // 初始化应用
+    init();
+  </script>
 </html>
