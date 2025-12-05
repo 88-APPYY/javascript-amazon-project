@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Product Details</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/shared/general.css">
+    <link rel="stylesheet" href="styles/shared/amazon-header.css">
+    <link rel="stylesheet" href="styles/pages/product-details.css">
+  </head>
+  <body>
+    <div class="amazon-header">
+      <div class="amazon-header-left-section">
+        <a href="amazon.html" class="header-link">
+          <img class="amazon-logo" src="images/amazon-logo-white.png">
+          <img class="amazon-mobile-logo" src="images/amazon-mobile-logo-white.png">
+        </a>
+      </div>
+
+      <div class="amazon-header-middle-section">
+        <input class="search-bar" type="text" placeholder="Search">
+        <button class="search-button">
+          <img class="search-icon" src="images/icons/search-icon.png">
+        </button>
+      </div>
+
+      <div class="amazon-header-right-section">
+        <a class="orders-link header-link" href="orders.html">
+          <span class="returns-text">Returns</span>
+          <span class="orders-text">& Orders</span>
+        </a>
+
+        <a class="cart-link header-link" href="checkout.html">
+          <img class="cart-icon" src="images/icons/cart-icon.png">
+          <div class="cart-quantity">0</div>
+          <div class="cart-text">Cart</div>
+        </a>
+      </div>
+    </div>
+    
+    <div class="main">
+      <div class="product-details-container" id="productDetails">
+        <!-- 产品详情将通过JavaScript动态加载 -->
+      </div>
+    </div>
+  </body>
+  
+  <script src="data/products.js"></script>
+  <script>
+    // 获取产品ID
+    function getProductId() {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get('id');
+    }
+    
+    // 根据ID查找产品
+    function getProductById(id) {
+      return products.find(product => product.id === id);
+    }
+    
+    // 创建产品详情页面
+    function createProductDetails(product) {
+      const container = document.getElementById('productDetails');
+      
+      container.innerHTML = `
+        <div class="product-details-grid">
+          <!-- 产品图片 -->
+          <div class="product-image-section">
+            <img class="main-product-image" src="${product.image}" alt="${product.name}">
+            <div class="thumbnail-images">
+              <img class="thumbnail-image active" src="${product.image}" alt="${product.name}">
+              <!-- 可以添加更多缩略图 -->
+            </div>
+          </div>
+          
+          <!-- 产品信息 -->
+          <div class="product-info-section">
+            <h1 class="product-title">${product.name}</h1>
+            
+            <div class="product-rating">
+              <img class="rating-stars" src="images/ratings/rating-${Math.round(product.rating.stars * 2)}.png">
+              <span class="rating-count">(${product.rating.count} reviews)</span>
+            </div>
+            
+            <div class="product-price">
+              $${(product.priceCents / 100).toFixed(2)}
+            </div>
+            
+            <div class="product-description">
+              <h3>产品描述</h3>
+              <p>${getProductDescription(product)}</p>
+            </div>
+            
+            <div class="product-specifications">
+              <h3>规格参数</h3>
+              <ul>
+                ${getProductSpecifications(product)}
+              </ul>
+            </div>
+            
+            <div class="quantity-selector">
+              <label for="quantity">数量:</label>
+              <select id="quantity">
+                ${Array.from({length: 10}, (_, i) => `<option value="${i+1}">${i+1}</option>`).join('')}
+              </select>
+            </div>
+            
+            <div class="action-buttons">
+              <button id="addToCartBtn" class="add-to-cart-btn button-primary">加入购物车</button>
+              <button class="buy-now-btn button-secondary">立即购买</button>
+            </div>
+          </div>
+          
+          <!-- 配送信息 -->
+          <div class="shipping-info-section">
+            <div class="shipping-details">
+              <h3>配送信息</h3>
+              <p>免费配送</p>
+              <p>预计送达: 2-3个工作日</p>
+              <p>可退货: 30天内免费退货</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 用户评论 -->
+        <div class="reviews-section">
+          <h2>用户评论</h2>
+          <div class="reviews-container">
+            ${getProductReviews(product)}
+          </div>
+        </div>
+      `;
+      
+      // 添加事件监听器
+      document.getElementById('addToCartBtn').addEventListener('click', () => {
+        const quantity = parseInt(document.getElementById('quantity').value);
+        addToCart(product, quantity);
+        showAddedToCartMessage();
+      });
+    }
+    
+    // 获取产品描述（模拟数据）
+    function getProductDescription(product) {
+      const descriptions = {
+        "e43638ce-6aa0-4b85-b27f-e1d07eb678c6": "这款运动棉袜采用高品质棉质材料制成，柔软舒适，吸汗透气。6双装设计，适合日常运动穿着。",
+        "15b6fc6f-327a-4ec4-896f-486349e85a3d": "这款中级篮球采用复合材料制成，弹性好，手感舒适，适合训练和比赛使用。",
+        "83d4ca15-0f35-48f5-b7a3-1ea210004f2e": "这款成人纯棉T恤采用优质棉料，柔软舒适，2件装设计，适合日常穿着。",
+        "54e0eccd-8f36-462b-b68a-8182611d9add": "这款2插槽烤面包机采用黑色设计，外观时尚，操作简单，适合家庭使用。",
+        "3ebe75dc-64d2-4137-8860-1f5a963e534b": "这款6件装白色餐盘采用优质陶瓷制成，美观耐用，适合家庭和餐厅使用。"
+      };
+      
+      return descriptions[product.id] || "这是一款高质量的产品，深受消费者喜爱。";
+    }
+    
+    // 获取产品规格（模拟数据）
+    function getProductSpecifications(product) {
+      const specifications = {
+        "e43638ce-6aa0-4b85-b27f-e1d07eb678c6": [
+          "材质: 棉",
+          "数量: 6双",
+          "颜色: 黑色和灰色",
+          "尺码: 均码"
+        ],
+        "15b6fc6f-327a-4ec4-896f-486349e85a3d": [
+          "材质: 复合材料",
+          "尺寸: 中级",
+          "颜色: 橙色",
+          "重量: 600克"
+        ],
+        "83d4ca15-0f35-48f5-b7a3-1ea210004f2e": [
+          "材质: 棉",
+          "数量: 2件",
+          "颜色: 蓝绿色",
+          "尺码: S-XXL"
+        ],
+        "54e0eccd-8f36-462b-b68a-8182611d9add": [
+          "材质: 不锈钢和塑料",
+          "插槽数量: 2个",
+          "颜色: 黑色",
+          "功率: 800W"
+        ],
+        "3ebe75dc-64d2-4137-8860-1f5a963e534b": [
+          "材质: 陶瓷",
+          "数量: 6件",
+          "颜色: 白色",
+          "直径: 25厘米"
+        ]
+      };
+      
+      const specs = specifications[product.id] || ["高品质材料", "精美设计", "耐用可靠"];
+      return specs.map(spec => `<li>${spec}</li>`).join('');
+    }
+    
+    // 获取用户评论（模拟数据）
+    function getProductReviews(product) {
+      const reviews = {
+        "e43638ce-6aa0-4b85-b27f-e1d07eb678c6": [
+          { name: "张三", rating: 5, comment: "袜子质量很好，穿着很舒服，吸汗透气。" },
+          { name: "李四", rating: 4, comment: "性价比很高，6双装很实惠。" },
+          { name: "王五", rating: 5, comment: "已经多次购买了，质量一直很好。" }
+        ],
+        "15b6fc6f-327a-4ec4-896f-486349e85a3d": [
+          { name: "赵六", rating: 4, comment: "篮球弹性很好，手感不错。" },
+          { name: "孙七", rating: 5, comment: "给孩子买的，他很喜欢，经常用来训练。" },
+          { name: "周八", rating: 4, comment: "质量不错，价格合理。" }
+        ],
+        "83d4ca15-0f35-48f5-b7a3-1ea210004f2e": [
+          { name: "吴九", rating: 5, comment: "T恤质量很好，纯棉的，穿着很舒服。" },
+          { name: "郑十", rating: 4, comment: "颜色很正，尺码合适。" },
+          { name: "冯一", rating: 5, comment: "2件装很实惠，已经推荐给朋友了。" }
+        ]
+      };
+      
+      const productReviews = reviews[product.id] || [
+        { name: "匿名用户", rating: 5, comment: "这是一款很棒的产品，强烈推荐！" },
+        { name: "消费者", rating: 4, comment: "质量不错，价格合理。" }
+      ];
+      
+      return productReviews.map(review => `
+        <div class="review">
+          <div class="reviewer-info">
+            <span class="reviewer-name">${review.name}</span>
+            <img class="review-rating" src="images/ratings/rating-${review.rating * 2}.png">
+          </div>
+          <div class="review-comment">${review.comment}</div>
+        </div>
+      `).join('');
+    }
+    
+    // 添加到购物车
+    function addToCart(product, quantity) {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      
+      // 检查产品是否已在购物车中
+      const existingProductIndex = cart.findIndex(item => item.id === product.id);
+      
+      if (existingProductIndex > -1) {
+        // 更新数量
+        cart[existingProductIndex].quantity += quantity;
+      } else {
+        // 添加新产品
+        cart.push({ ...product, quantity });
+      }
+      
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartCount();
+    }
+    
+    // 更新购物车数量
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+      const cartQuantityElement = document.querySelector('.cart-quantity');
+      
+      if (cartQuantityElement) {
+        cartQuantityElement.textContent = cartCount;
+      }
+    }
+    
+    // 显示添加到购物车的消息
+    function showAddedToCartMessage() {
+      const message = document.createElement('div');
+      message.className = 'added-to-cart-message';
+      message.innerHTML = '<img src="images/icons/checkmark.png"> 已添加到购物车';
+      document.body.appendChild(message);
+      
+      setTimeout(() => {
+        message.remove();
+      }, 2000);
+    }
+    
+    // 初始化
+    function init() {
+      const productId = getProductId();
+      const product = getProductById(productId);
+      
+      if (product) {
+        createProductDetails(product);
+        updateCartCount();
+      } else {
+        document.getElementById('productDetails').innerHTML = '<div class="product-not-found">产品未找到</div>';
+      }
+    }
+    
+    // 初始化应用
+    init();
+  </script>
+</html>
