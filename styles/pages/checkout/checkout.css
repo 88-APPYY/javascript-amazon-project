@@ -119,6 +119,99 @@
   margin-left: 3px;
 }
 
+.product-subtotal {
+  text-align: right;
+  font-weight: 700;
+  color: #b12704;
+}
+
+.subtotal-label {
+  font-size: 14px;
+  color: #565959;
+}
+
+.subtotal-value {
+  font-size: 18px;
+}
+
+#empty-cart-message {
+  color: #565959;
+  font-size: 16px;
+}
+
+.shipping-address,
+.payment-method {
+  background-color: white;
+  padding: 20px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.section-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: #111;
+}
+
+.address-form,
+.payment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-row-row {
+  display: flex;
+  gap: 12px;
+}
+
+.form-row-row .form-row {
+  flex: 1;
+}
+
+.form-row label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #111;
+}
+
+.form-row input {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.form-row input:focus {
+  outline: none;
+  border-color: #e77600;
+  box-shadow: 0 0 0 3px rgba(231, 118, 0, 0.1);
+}
+
+.form-row input:required:invalid {
+  border-color: #c40000;
+}
+
+@media (max-width: 768px) {
+  .form-row-row {
+    flex-direction: column;
+  }
+  
+  .shipping-address,
+  .payment-method {
+    padding: 16px;
+  }
+}
+
 @media (max-width: 1000px) {
   .delivery-options {
     /* grid-column: 1 means this element will be placed
